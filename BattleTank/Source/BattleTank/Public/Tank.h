@@ -24,8 +24,8 @@ public:
 protected:
 	UTankAimingComponent* TankAimingComponent = nullptr;
 
-	UPROPERTY(BlueprintReadOnly, Category = Input)
-	UTankMovementComponent* TankMovementComponent = nullptr;
+	//UPROPERTY(BlueprintReadOnly, Category = Input)
+	//UTankMovementComponent* TankMovementComponent = nullptr;
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
