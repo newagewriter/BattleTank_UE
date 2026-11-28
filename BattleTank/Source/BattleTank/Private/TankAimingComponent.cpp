@@ -65,7 +65,7 @@ void UTankAimingComponent::AimAt(FVector HitLocation, float LaunchSpeed)
 	}
 	else {
 		auto Time = GetWorld()->GetTimeSeconds();
-		UE_LOG(LogTemp, Warning, TEXT("%f - No Aim solve found"), Time);
+		//UE_LOG(LogTemp, Warning, TEXT("%f - No Aim solve found"), Time);
 	}
 
 }
