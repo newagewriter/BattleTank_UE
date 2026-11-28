@@ -85,7 +85,13 @@ void UTankAimingComponent::MoveBarrelTowards(FVector AimDirection)
 	auto BarrelRotation = Barrel->GetForwardVector().Rotation();
 	auto AimAsRotator = AimDirection.Rotation();
 	auto DeltaRotator = AimAsRotator - BarrelRotation;
-
+	//UE_LOG(LogTemp, Warning, TEXT("Rotation delta: %f"), DeltaRotator.Yaw);
+	if (DeltaRotator.Yaw < -180) {
+		DeltaRotator.Yaw = 360 + DeltaRotator.Yaw;
+	}
+	if (DeltaRotator.Yaw > 180) {
+		DeltaRotator.Yaw = DeltaRotator.Yaw - 360;
+	}
 	Barrel->Elevate(DeltaRotator.Pitch);
 	Turret->Rotate(DeltaRotator.Yaw);
 }

@@ -18,15 +18,14 @@ void ATankAIController::BeginPlay()
 void ATankAIController::Tick(float DeltaTime)
 {
     Super::Tick(DeltaTime);
+
+    auto ControlledTank = Cast<ATank>(GetPawn());
     //UE_LOG(LogTemp, Warning, TEXT("TankController ticking"));
     if (GetPlayerTank()) {
-        GetControlledTank()->AimAt(GetPlayerTank()->GetActorLocation());
-    }
-}
+        ControlledTank->AimAt(GetPlayerTank()->GetActorLocation());
 
-ATank* ATankAIController::GetControlledTank() const
-{
-    return Cast<ATank>(GetPawn());
+        ControlledTank->Fire(); // limit firing rate
+    }
 }
 
 ATank* ATankAIController::GetPlayerTank() const
