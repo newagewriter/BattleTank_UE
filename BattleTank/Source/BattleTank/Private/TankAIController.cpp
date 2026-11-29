@@ -22,6 +22,9 @@ void ATankAIController::Tick(float DeltaTime)
     auto ControlledTank = Cast<ATank>(GetPawn());
     //UE_LOG(LogTemp, Warning, TEXT("TankController ticking"));
     if (GetPlayerTank()) {
+        auto Result = MoveToActor(GetPlayerTank(), AcceptanceRadius);
+        //UE_LOG(LogTemp, Warning, TEXT("Move to actor: %d"), Result);
+
         ControlledTank->AimAt(GetPlayerTank()->GetActorLocation());
 
         ControlledTank->Fire(); // limit firing rate

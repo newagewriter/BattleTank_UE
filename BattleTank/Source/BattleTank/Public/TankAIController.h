@@ -22,4 +22,6 @@ public:
 private:
 
 	ATank* GetPlayerTank() const;
+
+	float AcceptanceRadius = 1000;
 };

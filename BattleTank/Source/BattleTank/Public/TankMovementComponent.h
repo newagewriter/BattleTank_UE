@@ -25,6 +25,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = Init)
 	void Initialise(UTankTrack* LeftTrackToSet, UTankTrack* RightTrackToSet);
 
+	void RequestDirectMove(const FVector &MoveVelocity, bool bForceMaxSpeed) override;
+
 private:
 	UTankTrack* LeftTrack = nullptr;
 	UTankTrack* RightTrack = nullptr;
