@@ -12,6 +12,14 @@ void ATankPlayerController::BeginPlay()
 {
     Super::BeginPlay();
     auto ControlledTank = GetControlledTank();
+    auto AimingComponent = GetPawn()->FindComponentByClass<UTankAimingComponent>();
+    if (ensure(AimingComponent)) 
+    {
+        FoundAimingComponent(AimingComponent);
+    }
+    else {
+        UE_LOG(LogTemp, Error, TEXT("PlayerController cannot find AimingComponent, added it in BP"));
+    }
     if (!ControlledTank) {
         UE_LOG(LogTemp, Warning, TEXT("PlayerControlle not possesing a tank"));
     }
@@ -28,14 +36,13 @@ void ATankPlayerController::Tick(float DeltaTime)
 }
 
 void ATankPlayerController::AimTowardsCrosshair()
-{
-    if (!GetControlledTank()) {
-        return;
-    }
+{   
+    auto AimingComponent = GetPawn()->FindComponentByClass<UTankAimingComponent>();
+    if (!ensure(AimingComponent)) return;
 
     FVector HitLocation;
     if (GetSightRayLocation(HitLocation)) {
-        GetControlledTank()->AimAt(HitLocation);
+        AimingComponent->AimAt(HitLocation);
     }
 }
 

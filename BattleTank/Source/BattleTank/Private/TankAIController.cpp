@@ -6,8 +6,8 @@
 void ATankAIController::BeginPlay()
 {
     Super::BeginPlay();
-    auto PlayerTank = GetPlayerTank();
-    if (!PlayerTank) {
+    auto PlayerTank = GetWorld()->GetFirstPlayerController()->GetPawn();
+    if (!ensure(PlayerTank)) {
         UE_LOG(LogTemp, Warning, TEXT("AIController can't find player tank"));
     }
     else {
@@ -19,24 +19,15 @@ void ATankAIController::Tick(float DeltaTime)
 {
     Super::Tick(DeltaTime);
 
+    auto AimingComponent = GetPawn()->FindComponentByClass<UTankAimingComponent>();
     auto ControlledTank = Cast<ATank>(GetPawn());
+    auto PlayerTank = GetWorld()->GetFirstPlayerController()->GetPawn();
     //UE_LOG(LogTemp, Warning, TEXT("TankController ticking"));
-    if (GetPlayerTank()) {
-        auto Result = MoveToActor(GetPlayerTank(), AcceptanceRadius);
-        //UE_LOG(LogTemp, Warning, TEXT("Move to actor: %d"), Result);
+    if (ensure(AimingComponent && PlayerTank)) {
+        MoveToActor(PlayerTank, AcceptanceRadius);
 
-        ControlledTank->AimAt(GetPlayerTank()->GetActorLocation());
+        AimingComponent->AimAt(PlayerTank->GetActorLocation());
 
-        ControlledTank->Fire(); // limit firing rate
+        AimingComponent->Fire(); // limit firing rate
     }
-}
-
-ATank* ATankAIController::GetPlayerTank() const
-{
-    auto playerPawn = GetWorld()->GetFirstPlayerController()->GetPawn();
-    if (!playerPawn) {
-        UE_LOG(LogTemp, Error, TEXT("Cannot find player"));
-        return nullptr;
-    }
-    return Cast<ATank>(playerPawn);
 }

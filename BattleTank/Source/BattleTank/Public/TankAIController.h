@@ -21,7 +21,5 @@ public:
 	void Tick(float DeltaTime) override;
 private:
 
-	ATank* GetPlayerTank() const;
-
 	float AcceptanceRadius = 1000;
 };
