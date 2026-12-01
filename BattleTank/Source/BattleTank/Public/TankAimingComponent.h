@@ -34,9 +34,9 @@ protected:
 	UPROPERTY(BlueprintReadOnly, Category = "State")
 	EFiringStatus FiringState = EFiringStatus::Aiming;
 
-public:	
-	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
+public:	
 	
 	void AimAt(FVector HitLocation);
 
@@ -47,6 +47,8 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Firing")
 	void Fire();
+
+
 
 private:
 	UTankBarrel* Barrel = nullptr;
@@ -62,6 +64,8 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Setup")
 	TSubclassOf<AProjectile> ProjectileBlueprint;
 
+	bool IsBarrelMoving();
 
+	FVector AimDirection = FVector(0);
 	double LastFireTime = 0;
 };
