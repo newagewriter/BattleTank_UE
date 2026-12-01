@@ -103,7 +103,7 @@ void UTankAimingComponent::Initialise(UTankBarrel* BarrelToSet, UTankTurret* Tur
 void UTankAimingComponent::Fire()
 {
 	if (!ensure(Barrel) && !ensure(ProjectileBlueprint)) return;
-	if (FiringState != EFiringStatus::Locked || FiringState == EFiringStatus::Aiming)
+	if (FiringState == EFiringStatus::Locked || FiringState == EFiringStatus::Aiming)
 	{
 		auto Projectile = GetWorld()->SpawnActor<AProjectile>(
 			ProjectileBlueprint,
