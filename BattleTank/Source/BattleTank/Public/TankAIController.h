@@ -19,7 +19,8 @@ public:
 	void BeginPlay() override;
 
 	void Tick(float DeltaTime) override;
-private:
+protected:
 
-	float AcceptanceRadius = 1000;
+	UPROPERTY(EditAnywhere, Category = "Setup")
+	float AcceptanceRadius = 8000;
 };

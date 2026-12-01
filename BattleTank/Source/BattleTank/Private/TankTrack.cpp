@@ -48,13 +48,6 @@ void UTankTrack::ApplySidewaysForce()
 
 void UTankTrack::SetThrottle(float Throttle) {
 	CurrentThrottle = FMath::Clamp<float>(CurrentThrottle + Throttle, -1, 1);
-	//CurrentThrottle = CurrentThrottle + Throttle;
-	//auto ForceApplied = GetForwardVector() * Throttle * TrackMaxDrivingForce;
-	//auto ForceLocation = GetComponentLocation();
-	////UE_LOG(LogTemp, Warning, TEXT("Fore applied: %s tForceLocation: %s"), *(ForceApplied.ToString()), *(ForceLocation.ToString()));
-
-	//auto TankRoot = Cast<UPrimitiveComponent>(GetOwner()->GetRootComponent());
-	//TankRoot->AddForceAtLocation(ForceApplied, ForceLocation);
 }
 
 void UTankTrack::DriveTrack()

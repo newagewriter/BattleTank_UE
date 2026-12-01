@@ -23,11 +23,15 @@ void ATankAIController::Tick(float DeltaTime)
     auto ControlledTank = Cast<ATank>(GetPawn());
     auto PlayerTank = GetWorld()->GetFirstPlayerController()->GetPawn();
     //UE_LOG(LogTemp, Warning, TEXT("TankController ticking"));
-    if (ensure(AimingComponent && PlayerTank)) {
-        MoveToActor(PlayerTank, AcceptanceRadius);
+    if (!ensure(AimingComponent && PlayerTank)) {
+        return;
+    }
+    MoveToActor(PlayerTank, AcceptanceRadius);
 
-        AimingComponent->AimAt(PlayerTank->GetActorLocation());
-
+    AimingComponent->AimAt(PlayerTank->GetActorLocation());
+    if (AimingComponent->GetFiringState() == EFiringStatus::Locked) 
+    {
         AimingComponent->Fire(); // limit firing rate
     }
+    
 }

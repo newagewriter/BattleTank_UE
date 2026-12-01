@@ -14,7 +14,8 @@ UENUM()
 enum class EFiringStatus : uint8 {
 	Reloading,
 	Aiming,
-	Locked
+	Locked,
+	OutOfAmmo
 };
 
 // Holds barrel's propertes and Elevate method
@@ -48,6 +49,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Firing")
 	void Fire();
 
+	EFiringStatus GetFiringState() const;
+
+	UFUNCTION(BlueprintCallable, Category = "Firing")
+	int GetAmunationCount() const;
 
 
 private:
@@ -68,4 +73,6 @@ private:
 
 	FVector AimDirection = FVector(0);
 	double LastFireTime = 0;
+
+	int AmunationCount = 3;
 };

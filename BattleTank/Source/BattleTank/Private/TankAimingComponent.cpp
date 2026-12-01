@@ -28,6 +28,10 @@ void UTankAimingComponent::BeginPlay()
 void UTankAimingComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	if (AmunationCount <= 0) {
+		FiringState = EFiringStatus::OutOfAmmo;
+		return;
+	}
 	if ((FPlatformTime::Seconds() - LastFireTime) < ReloadTimeInSeconds)
 	{
 		FiringState = EFiringStatus::Reloading;
@@ -81,15 +85,13 @@ void UTankAimingComponent::MoveBarrelTowards(FVector lAimDirection)
 	auto BarrelRotation = Barrel->GetForwardVector().Rotation();
 	auto AimAsRotator = AimDirection.Rotation();
 	auto DeltaRotator = AimAsRotator - BarrelRotation;
-	//UE_LOG(LogTemp, Warning, TEXT("Rotation delta: %f"), DeltaRotator.Yaw);
-	if (DeltaRotator.Yaw < -180) {
-		DeltaRotator.Yaw = 360 + DeltaRotator.Yaw;
-	}
-	if (DeltaRotator.Yaw > 180) {
-		DeltaRotator.Yaw = DeltaRotator.Yaw - 360;
-	}
 	Barrel->Elevate(DeltaRotator.Pitch);
-	Turret->Rotate(DeltaRotator.Yaw);
+	if (FMath::Abs(DeltaRotator.Yaw) < 180) {
+		Turret->Rotate(DeltaRotator.Yaw);
+	}
+	else {
+		Turret->Rotate(-DeltaRotator.Yaw);
+	}
 }
 
 void UTankAimingComponent::Initialise(UTankBarrel* BarrelToSet, UTankTurret* TurretToSet)
@@ -101,7 +103,7 @@ void UTankAimingComponent::Initialise(UTankBarrel* BarrelToSet, UTankTurret* Tur
 void UTankAimingComponent::Fire()
 {
 	if (!ensure(Barrel) && !ensure(ProjectileBlueprint)) return;
-	if (FiringState != EFiringStatus::Reloading) 
+	if (FiringState != EFiringStatus::Locked || FiringState == EFiringStatus::Aiming)
 	{
 		auto Projectile = GetWorld()->SpawnActor<AProjectile>(
 			ProjectileBlueprint,
@@ -111,7 +113,19 @@ void UTankAimingComponent::Fire()
 
 		Projectile->LaunchProjectile(LaunchSpeed);
 		LastFireTime = FPlatformTime::Seconds();
+		
+		AmunationCount--;
 	}
+}
+
+EFiringStatus UTankAimingComponent::GetFiringState() const
+{
+	return FiringState;
+}
+
+int UTankAimingComponent::GetAmunationCount() const
+{
+	return AmunationCount;
 }
 
 bool UTankAimingComponent::IsBarrelMoving()

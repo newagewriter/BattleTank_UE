@@ -41,7 +41,8 @@ void ATankPlayerController::AimTowardsCrosshair()
     if (!ensure(AimingComponent)) return;
 
     FVector HitLocation;
-    if (GetSightRayLocation(HitLocation)) {
+    bool bGotHitLocation = GetSightRayLocation(HitLocation);
+    if (bGotHitLocation) {
         AimingComponent->AimAt(HitLocation);
     }
 }
@@ -55,11 +56,10 @@ bool ATankPlayerController::GetSightRayLocation(FVector& HitLocation) const
     auto ScreenLocation = FVector2D(ViewPortSizeX * CrossHairXLocation, ViewPortSizeY * CrossHairYLocation);
     FVector WorldDirection;
     if (GetLookDirection(ScreenLocation, WorldDirection)) {
-        GetLookVectorHitLocation(WorldDirection, HitLocation);
-        //UE_LOG(LogTemp, Warning, TEXT("Look direction: %s"), *(WorldDirection.ToString()));
+        return GetLookVectorHitLocation(WorldDirection, HitLocation);
     }
     
-    return true;
+    return false;
 }
 
 bool ATankPlayerController::GetLookDirection(FVector2D ScreenLocation, FVector& LookDirection) const
